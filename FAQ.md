@@ -1,0 +1,59 @@
+# FAQ
+
+## I lost the password. Can it be recovered?
+
+No. There is no recovery key and no backdoor, by design. Save the password in your password manager when you create the vault.
+
+## Can I change the password?
+
+Not in VaultBar: `hdiutil chpass` doesn't work on encrypted sparse bundles. Create a new vault with the new password and copy the files over.
+
+## Does VaultBar store my password?
+
+No. See [Security model](Security-model).
+
+## Does it collect data or need the network?
+
+No. It makes no network connections.
+
+## Why isn't it notarized?
+
+Notarization needs a paid Apple Developer account. The app is open source and ad hoc signed; see [Installation → First launch](Installation#first-launch-not-notarized).
+
+## Can I keep a vault in a synced folder?
+
+Better not. An encrypted sparse bundle is many band files; sync tools upload them as they change, and two-way sync can corrupt the image. New Vault… warns about iCloud Drive, Desktop & Documents, `~/Library/CloudStorage`, Syncthing and Synology Drive folders. Keep the vault in a local folder such as `~/Vaults` and back it up while it is locked.
+
+## Why stop Spotlight from indexing the vault?
+
+Indexing can write search data about your files onto the volume while it is mounted and keeps it busy. Once per new vault run:
+
+```bash
+sudo mdutil -i off "/Volumes/<volume name>"
+```
+
+VaultBar shows this command with a Copy button after creating a vault.
+
+## Can I use it with a local AI agent or a long job?
+
+Yes. Idle only counts keyboard and mouse, so an unattended job working inside a vault would be locked after the idle time. Use **Pause auto-lock for 1 hour** from the menu. Sleep still locks, and the icon shows a warning badge until the pause ends, you press Resume, or VaultBar quits.
+
+## What if a vault is unlocked outside VaultBar?
+
+The icon turns amber for any vault in your list, however it was mounted (VaultBar, Finder, Terminal), and auto-lock applies to it. Encrypted images that are not in your list are ignored.
+
+## What happens when I quit?
+
+If a vault is unlocked, VaultBar asks: **Lock All & Quit**, **Quit** or **Cancel**, because auto-lock stops while it is closed. A deliberate Quit is not undone by the login item; a crash is.
+
+## Why doesn't the password prompt appear sometimes when I use a link or Raycast?
+
+It should: the popup takes the keyboard however it was opened (click, menu or `vaultbar://unlock`). If it doesn't, please [open an issue](https://github.com/roypadina/VaultBar/issues/new/choose).
+
+## Does removing a vault delete it?
+
+No. Removing a vault in Settings only removes it from the list. VaultBar never deletes an image file.
+
+## Can I automate it?
+
+Yes: the `vaultbar://unlock|lock|toggle/<name>` URL scheme, and optional Raycast Script Commands. See [Usage](Usage#url-scheme).
