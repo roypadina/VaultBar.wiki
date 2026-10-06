@@ -56,4 +56,12 @@ No. Removing a vault in Settings only removes it from the list. VaultBar never d
 
 ## Can I automate it?
 
-Yes: the `vaultbar://unlock|lock|toggle/<name>` URL scheme, and optional Raycast Script Commands. See [Usage](Usage#url-scheme).
+Yes: the `vaultbar://unlock|lock|toggle|open/<name>` URL scheme, and optional Raycast Script Commands (Unlock, Lock and Open per vault). See [Usage](Usage#url-scheme).
+
+## Can it open the vault in Finder after unlocking?
+
+Yes. Turn on **Open in Finder after unlocking** in Settings, or use **Open in Finder** / **Unlock & Open…** in the menu, `vaultbar://open/<name>` or the Raycast Open script, which always open it.
+
+## I started VaultBar from Finder and the icon blinked. Why?
+
+When the login item is on, a copy you start yourself hands over to the copy macOS supervises (the one that restarts after a crash) when it is idle (no prompt, window or menu open, nothing locking or unlocking, auto-lock not paused); it checks 2 s after launch and then every 30 s. A link that started it is handled first. The icon disappears for about a second.

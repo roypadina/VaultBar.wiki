@@ -15,7 +15,8 @@ VaultBar lives in the menu bar and has no Dock icon.
 
 ## Menu
 
-- One entry per vault, showing its state (Locked / Unlocked) with **Unlock…** or **Lock**
+- One entry per vault, showing its state (Locked / Unlocked) with **Unlock…** or **Lock**, and **Open in Finder**
+  (when locked: **Unlock & Open…**)
 - **Lock All**
 - **Pause auto-lock for 1 hour** (becomes "Auto-lock paused until … — Resume" while active)
 - **New Vault…**, **Add Existing Vault…**
@@ -30,6 +31,10 @@ VaultBar lives in the menu bar and has no Dock icon.
 3. The vault mounts in Finder like any disk.
 
 A wrong password shows "Wrong password. Try again." and reopens the popup.
+
+**Open in Finder after unlocking** (Settings, off by default) opens the vault in Finder after every unlock: the menu
+bar click, the menu's **Unlock…**, `vaultbar://unlock` and the Raycast Unlock script. **Open in Finder** /
+**Unlock & Open…**, `vaultbar://open` and the Raycast Open script always open it.
 
 Locking cleanly unmounts the vault. If it is busy (a file is open), VaultBar asks before forcing. Forcing can lose unsaved changes in open apps.
 
@@ -76,6 +81,7 @@ For long unattended jobs that work inside a vault. Idle and screen-lock auto-loc
   "autoLock": { "onSleep": true, "onScreenLock": true, "idleMinutes": 15 },
   "launchAtLogin": true,
   "raycastScriptsDir": "~/Raycast",
+  "openAfterUnlock": false,
   "vaults": [
     { "name": "Personal", "imagePath": "~/Vaults/Personal.sparsebundle" },
     { "name": "Work", "imagePath": "~/Vaults/Work.sparsebundle" }
@@ -84,6 +90,7 @@ For long unattended jobs that work inside a vault. Idle and screen-lock auto-loc
 ```
 
 - `idleMinutes: 0` turns idle locking off. `raycastScriptsDir` is optional (no scripts without it).
+- `openAfterUnlock: true` opens the vault in Finder after every unlock (default `false`).
 - Vaults are matched by their image file, so a volume that macOS renamed to `Personal 1` still shows the right state.
 - Removing a vault in Settings only removes it from the list. VaultBar never deletes an image file.
 
@@ -93,15 +100,23 @@ For long unattended jobs that work inside a vault. Idle and screen-lock auto-loc
 vaultbar://unlock/<name>
 vaultbar://lock/<name>
 vaultbar://toggle/<name>
+vaultbar://open/<name>
 ```
 
-The name is URL-encoded (`My%20Vault`); an empty name means the default vault. Unlock shows the password popup (it does nothing if the vault is already unlocked).
+The name is URL-encoded (`My%20Vault`); an empty name means the default vault.
+
+| Action | Vault locked | Vault unlocked |
+|---|---|---|
+| `unlock` | Password popup (then Finder, if **Open in Finder after unlocking** is on) | Nothing |
+| `lock` | Nothing | Locks (asks before forcing a busy vault) |
+| `toggle` | Like `unlock` | Like `lock` |
+| `open` | Password popup, then opens it in Finder (Cancel does nothing) | Opens it in Finder |
 
 ## Raycast
 
-Pick your Raycast script directory in **Settings → Raycast Script Commands**. VaultBar then keeps two scripts per vault there, `vaultbar-unlock-<name>.sh` and `vaultbar-lock-<name>.sh`, and updates them when you add, rename or remove a vault. **Regenerate Raycast scripts** rewrites them on demand.
+Pick your Raycast script directory in **Settings → Raycast Script Commands**. VaultBar then keeps three scripts per vault there, **Unlock**, **Lock** and **Open** (`vaultbar-unlock-<slug>.sh`, `vaultbar-lock-<slug>.sh`, `vaultbar-open-<slug>.sh`). The slug is the vault name in lowercase, with spaces and symbols turned into dashes (e.g. `My Vault` → `my-vault`). VaultBar updates them on every launch and when you add, rename or remove a vault. **Regenerate Raycast scripts** rewrites them on demand.
 
-Each script only runs `open "vaultbar://unlock/<name>"` or `open "vaultbar://lock/<name>"` (file names use a lowercase slug of the vault name); the password goes into VaultBar's popup, never through Raycast. VaultBar only ever deletes scripts it wrote itself (marked `# @raycast.packageName VaultBar`).
+Each script only runs `open "vaultbar://unlock|lock|open/<name>"`; the password goes into VaultBar's popup, never through Raycast. VaultBar only ever deletes scripts it wrote itself (marked `# @raycast.packageName VaultBar`).
 
 ## Checking state from Terminal
 
