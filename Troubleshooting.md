@@ -7,6 +7,12 @@
 - **macOS menu bar settings.** On recent macOS versions check System Settings → Menu Bar and make sure VaultBar is allowed.
 - **It isn't running.** `pgrep -fl VaultBar`. Open it again from `/Applications`.
 
+## After an upgrade VaultBar doesn't start at login
+
+Quit VaultBar if it is running (menu → **Quit VaultBar**) and open it once from `/Applications`. That re-registers its login item for the new app bundle; it then hands over to the login copy macOS supervises.
+
+Background: up to 0.1.2 an upgrade could leave the login item pointing at the old, removed bundle (`launchctl print gui/$(id -u)/com.padina.vaultbar.agent` shows `last exit code = 78: EX_CONFIG`). From 0.1.3 the running app notices an upgrade within about 30 s and restarts into the new version, which re-registers the login item itself.
+
 ## "VaultBar is damaged" or "can't be opened"
 
 VaultBar isn't notarized, so macOS quarantines the download. Clear the flag once:
