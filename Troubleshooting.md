@@ -11,7 +11,19 @@
 
 Quit VaultBar if it is running (menu → **Quit VaultBar**) and open it once from `/Applications`. That re-registers its login item for the new app bundle; it then hands over to the login copy macOS supervises.
 
-Background: up to 0.1.2 an upgrade could leave the login item pointing at the old, removed bundle (`launchctl print gui/$(id -u)/com.padina.vaultbar.agent` shows `last exit code = 78: EX_CONFIG`). From 0.1.3 the running app notices an upgrade within about 30 s and restarts into the new version, which re-registers the login item itself.
+Background: up to 0.1.2 an upgrade could leave the login item pointing at the old, removed bundle (`launchctl print gui/$(id -u)/com.padina.vaultbar.agent` shows `last exit code = 78: EX_CONFIG`). From 0.1.3 the running app notices an upgrade within about 30 s and, once nothing is in progress, restarts into the new version, which re-registers the login item itself.
+
+## The panic hotkey does nothing
+
+Another app may own the same shortcut; VaultBar records "Panic hotkey … is taken by another app" in **History…**. Pick another preset in Settings → Panic lock.
+
+## No notifications
+
+Allow them in System Settings → Notifications → VaultBar. VaultBar works the same without them.
+
+## "… isn't empty. VaultBar only mounts on an empty folder."
+
+A vault's private mount folder must be empty (or missing; VaultBar creates it). Something was saved into it while the vault was locked, or another vault used the same folder. Move those files away, or choose another folder in Settings.
 
 ## "VaultBar is damaged" or "can't be opened"
 

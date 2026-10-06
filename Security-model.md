@@ -9,6 +9,7 @@ VaultBar is a front end for macOS's own encrypted disk images. It adds no crypto
 - An **empty password is refused** before any tool runs, so the system's own disk-image password dialog (with its "Remember password in my keychain" box) never appears.
 - Password bytes are zeroed after use. Best effort: the Swift `String` the text field hands over can't be wiped from memory.
 - The popup has no "remember" option and nothing is saved between unlocks.
+- The [command line](Command-line) and the URL scheme have **no password parameter**: unlocking always means a person typing into the popup.
 
 ## Encryption
 
@@ -21,6 +22,8 @@ Auto-lock closes the window in which an unlocked vault is readable by someone at
 
 It does **not** protect an unlocked vault from software running as you while it is unlocked, and **Pause auto-lock** deliberately removes the idle and screen-lock locks for an hour (sleep still locks).
 
+Ways to shrink that exposure: **read-only** mounts (nothing can be written), a **private mount** hidden from Finder (out of file pickers; the folder exists only while unlocked), and the **panic hotkey** (everything locked in one keystroke). See also [Where plaintext can leak](Where-plaintext-can-leak).
+
 ## Config and logs
 
 - `~/.config/vaultbar/vaults.json` has mode 600 and holds only names, image paths and settings.
@@ -30,6 +33,10 @@ It does **not** protect an unlocked vault from software running as you while it 
 log show --predicate 'subsystem == "com.padina.vaultbar"' --info --last 1h
 ```
 
+## Notifications and history
+
+Notifications never name a vault, because they can show on the lock screen. The History window (last 50 events, with vault names) is kept in memory only.
+
 ## Network
 
 VaultBar makes no network connections.
@@ -37,7 +44,7 @@ VaultBar makes no network connections.
 ## Limits
 
 - **No password recovery.** Lose the password and the data is gone.
-- **No change-password feature**: `hdiutil chpass` doesn't work on encrypted sparse bundles. To change a password, create a new vault and copy the files across.
+- **Change password re-wraps, it doesn't re-encrypt.** **Change Password…** uses `diskutil image --stdinpassphrase chpass` (both passwords on stdin) and then checks that the new password opens the image. The data key stays the same, so copies of the image made before the change (Time Machine, snapshots, other backups) still open with the old password. For a full re-key, create a new vault and copy the files across.
 - **Not notarized**, ad hoc signed. The source is open; you can [build it yourself](Building-from-source).
 - A vault is only as safe as its password: VaultBar warns below 12 characters.
 

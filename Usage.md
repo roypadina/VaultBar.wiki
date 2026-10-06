@@ -11,14 +11,16 @@ VaultBar lives in the menu bar and has no Dock icon.
 | Auto-lock paused | Orange warning badge |
 
 - **Left-click**: lock or unlock the default vault.
+- **⌥-click**: lock every vault (asks before forcing a busy one).
 - **Right-click** (or Control-click): the menu.
 
 ## Menu
 
-- One entry per vault, showing its state (Locked / Unlocked) with **Unlock…** or **Lock**, and **Open in Finder**
-  (when locked: **Unlock & Open…**)
+- One entry per vault, showing its state (Locked / Unlocked / Unlocked (read-only)) with **Unlock…** or **Lock**, and **Open in Finder**
+  (when locked: **Unlock & Open…**). Hold **⌥** to swap **Unlock…** for **Unlock Read-Only…** (or **Unlock Read-Write…** for a vault that unlocks read-only by default).
 - **Lock All**
 - **Pause auto-lock for 1 hour** (becomes "Auto-lock paused until … — Resume" while active)
+- **Last: …** (the latest event) and **History…**
 - **New Vault…**, **Add Existing Vault…**
 - **Settings…**
 - **About VaultBar**, **Support on Ko-fi**
@@ -37,6 +39,36 @@ bar click, the menu's **Unlock…**, `vaultbar://unlock` and the Raycast Unlock 
 **Unlock & Open…**, `vaultbar://open` and the Raycast Open script always open it.
 
 Locking cleanly unmounts the vault. If it is busy (a file is open), VaultBar asks before forcing. Forcing can lose unsaved changes in open apps.
+
+## Read-only unlock
+
+Turn on **Read-only** for a vault in Settings to unlock it read-only by default, or choose it once: ⌥ in the menu, `vaultbar://unlock/<name>?readonly=1`, or `vaultbar unlock <name> --readonly`. Nothing can be written to a read-only mount, and forcing it to lock can't lose anything. To switch modes, lock and unlock again.
+
+## Private mount, hidden from Finder
+
+By default macOS mounts a vault at `/Volumes/<volume name>` (and renames it `<volume> 1` if the name is taken). In Settings, **Private Folder…** picks a parent folder, and the vault then mounts at `<that folder>/<vault name>`, a path that never changes. **Hidden from Finder** mounts it with `-nobrowse`: not in Finder's sidebar, the Desktop or other apps' file pickers (you can still open it with **Open in Finder**).
+
+The folder exists only while the vault is unlocked. VaultBar creates it (mode 700) right before unlocking and removes it (only if empty) right after locking, including when the vault is ejected outside VaultBar (Finder, `hdiutil detach`, another app; checked on every unmount and every 30 s), so a locked vault leaves no empty folder that you or an app could write plaintext into by mistake. It refuses a folder that isn't empty and any folder that syncs to a cloud.
+
+## Panic lock
+
+A global hotkey locks every vault at once: **⌃⌥⌘L** by default, or ⌃⌥⌘K, ⌃⇧⌘L, ⌥⇧⌘L, or off (Settings → Panic lock). It needs no Accessibility permission. With **Force busy vaults** on (default), vaults with open files are force-locked, which can lose unsaved changes; turn it off to be asked instead. `vaultbar://lockall` and `vaultbar lock --all` lock everything too (asking before forcing).
+
+## Notifications and history
+
+VaultBar notifies you when idle or screen-lock auto-lock locks a vault (sleep locks are silent), a minute before it force-locks one that is still in use after you've gone idle (with a **Keep unlocked 15 min** button that pauses auto-lock), and when a lock fails (sleep included). The wording never names a vault, since notifications can show on the lock screen. If you deny notifications, nothing else changes.
+
+The menu shows the latest event; **History…** lists the last 50 (unlocks, locks and their reason, forced locks, failures, pauses). History is kept in memory only and cleared when VaultBar quits.
+
+## Change password
+
+Settings → a vault → **Change Password…** (the vault must be locked). Enter the current password and the new one twice; VaultBar warns about passwords under 12 characters or containing the vault's name. It runs `diskutil image chpass` with both passwords on stdin, then checks that the new password opens the image (read-only, hidden, locked again right away).
+
+This changes the password that opens the image; it doesn't re-encrypt the data. Copies of the image made before (backups, snapshots) still open with the old password. For a full re-key, create a new vault and copy the files over.
+
+## The unlock prompt
+
+Under the password field the prompt shows **Caps Lock is on** and the current **keyboard layout**, the usual reasons a correct password is rejected. VoiceOver announces the prompt when it appears.
 
 ## New Vault…
 
@@ -82,15 +114,20 @@ For long unattended jobs that work inside a vault. Idle and screen-lock auto-loc
   "launchAtLogin": true,
   "raycastScriptsDir": "~/Raycast",
   "openAfterUnlock": false,
+  "panicHotkey": "ctrl-opt-cmd-L",
+  "panicForces": true,
   "vaults": [
     { "name": "Personal", "imagePath": "~/Vaults/Personal.sparsebundle" },
-    { "name": "Work", "imagePath": "~/Vaults/Work.sparsebundle" }
+    { "name": "Work", "imagePath": "~/Vaults/Work.sparsebundle",
+      "mountPoint": "~/Vaults/mnt/Work", "hidden": true, "readOnly": true }
   ]
 }
 ```
 
 - `idleMinutes: 0` turns idle locking off. `raycastScriptsDir` is optional (no scripts without it).
 - `openAfterUnlock: true` opens the vault in Finder after every unlock (default `false`).
+- Per vault, all optional: `mountPoint` (private mount folder), `hidden` (`-nobrowse`), `readOnly` (default unlock mode).
+- `panicHotkey`: `ctrl-opt-cmd-L` (default), `ctrl-opt-cmd-K`, `ctrl-shift-cmd-L`, `opt-shift-cmd-L` or `off`; `panicForces: false` asks instead of forcing.
 - Vaults are matched by their image file, so a volume that macOS renamed to `Personal 1` still shows the right state.
 - Removing a vault in Settings only removes it from the list. VaultBar never deletes an image file.
 
@@ -101,6 +138,8 @@ vaultbar://unlock/<name>
 vaultbar://lock/<name>
 vaultbar://toggle/<name>
 vaultbar://open/<name>
+vaultbar://unlock/<name>?readonly=1
+vaultbar://lockall
 ```
 
 The name is URL-encoded (`My%20Vault`); an empty name means the default vault.
@@ -111,6 +150,9 @@ The name is URL-encoded (`My%20Vault`); an empty name means the default vault.
 | `lock` | Nothing | Locks (asks before forcing a busy vault) |
 | `toggle` | Like `unlock` | Like `lock` |
 | `open` | Password popup, then opens it in Finder (Cancel does nothing) | Opens it in Finder |
+| `lockall` | Locks every vault (no name; asks before forcing a busy one) | |
+
+`?readonly=1` (or `0`) overrides the vault's read-only setting for that unlock. The same actions are on the [command line](Command-line).
 
 ## Raycast
 
@@ -121,5 +163,7 @@ Each script only runs `open "vaultbar://unlock|lock|open/<name>"`; the password 
 ## Checking state from Terminal
 
 ```bash
-/Applications/VaultBar.app/Contents/MacOS/VaultBar --status
+vaultbar status        # or /Applications/VaultBar.app/Contents/MacOS/VaultBar status
 ```
+
+See [Command line](Command-line).

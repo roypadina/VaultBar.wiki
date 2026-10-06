@@ -3,6 +3,8 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Usage](Usage)
+- [Command line](Command-line)
+- [Where plaintext can leak](Where-plaintext-can-leak)
 - [Security model](Security-model)
 - [Permissions](Permissions)
 - [Troubleshooting](Troubleshooting)

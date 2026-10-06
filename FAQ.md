@@ -6,7 +6,7 @@ No. There is no recovery key and no backdoor, by design. Save the password in yo
 
 ## Can I change the password?
 
-Not in VaultBar: `hdiutil chpass` doesn't work on encrypted sparse bundles. Create a new vault with the new password and copy the files over.
+Yes: Settings → the vault → **Change Password…**, while it is locked. VaultBar uses `diskutil image chpass` and then checks that the new password opens it. It re-wraps the key without re-encrypting the data, so older copies of the image (backups, snapshots) still open with the old password. If the old password leaked, create a new vault and copy the files over instead.
 
 ## Does VaultBar store my password?
 
@@ -38,6 +38,8 @@ VaultBar shows this command with a Copy button after creating a vault.
 
 Yes. Idle only counts keyboard and mouse, so an unattended job working inside a vault would be locked after the idle time. Use **Pause auto-lock for 1 hour** from the menu. Sleep still locks, and the icon shows a warning badge until the pause ends, you press Resume, or VaultBar quits.
 
+Give the job a **private mount** (a path that never changes, e.g. `~/Vaults/mnt/Work`, instead of `/Volumes/Work 1`) and, if it only reads, unlock **read-only**. `vaultbar path Work` prints the path for scripts. The job can't unlock the vault itself: the [command line](Command-line) never takes a password. Also see [Where plaintext can leak](Where-plaintext-can-leak) for what AI apps keep.
+
 ## What if a vault is unlocked outside VaultBar?
 
 The icon turns amber for any vault in your list, however it was mounted (VaultBar, Finder, Terminal), and auto-lock applies to it. Encrypted images that are not in your list are ignored.
@@ -56,7 +58,7 @@ No. Removing a vault in Settings only removes it from the list. VaultBar never d
 
 ## Can I automate it?
 
-Yes: the `vaultbar://unlock|lock|toggle|open/<name>` URL scheme, and optional Raycast Script Commands (Unlock, Lock and Open per vault). See [Usage](Usage#url-scheme).
+Yes: the `vaultbar://unlock|lock|toggle|open/<name>` (and `lockall`) URL scheme, the [`vaultbar` command line](Command-line), and optional Raycast Script Commands (Unlock, Lock and Open per vault). See [Usage](Usage#url-scheme).
 
 ## Can it open the vault in Finder after unlocking?
 

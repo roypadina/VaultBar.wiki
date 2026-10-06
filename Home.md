@@ -9,7 +9,9 @@ brew install --cask roypadina/tap/vaultbar
 ## Pages
 
 - **[Installation](Installation)**: Homebrew, release zip, first launch (not notarized), login item, upgrade, uninstall.
-- **[Usage](Usage)**: menu bar icon, unlocking, auto-lock, pause, new and existing vaults, config, URL scheme, Raycast.
+- **[Usage](Usage)**: menu bar icon, unlocking (read-only, private mount), auto-lock, pause, panic lock, notifications and history, change password, config, URL scheme, Raycast.
+- **[Command line](Command-line)**: `vaultbar status|path|lock|unlock|open`, exit codes, JSON.
+- **[Where plaintext can leak](Where-plaintext-can-leak)**: QuickLook, Recent Items, screenshots, clipboard managers, AI apps, and what's safe by construction.
 - **[Security model](Security-model)**: how the password is handled, what is and isn't protected.
 - **[Permissions](Permissions)**: what macOS may ask for.
 - **[Troubleshooting](Troubleshooting)**: icon missing, damaged app, wrong password, busy vault, stale mounts.
@@ -33,7 +35,12 @@ brew install --cask roypadina/tap/vaultbar
 | Auto-lock | On sleep, screen lock and idle; the screen-lock and idle locks re-check before forcing |
 | Pause auto-lock | 1 hour, for long unattended jobs; sleep still locks |
 | Menu bar icon | Closed padlock when locked, amber open padlock when unlocked, warning badge while paused |
-| Automation | `vaultbar://` URL scheme and optional Raycast Script Commands |
+| Read-only unlock | Per vault or once (⌥ in the menu, `?readonly=1`, `--readonly`) |
+| Private mount | Mount at a folder you choose, optionally hidden from Finder; the folder exists only while unlocked |
+| Panic lock | Global hotkey (default ⌃⌥⌘L) locks everything; ⌥-click the icon locks all without forcing |
+| Notifications and history | Idle and screen-lock auto-locks (sleep locks are silent), pre-force warning with "Keep unlocked 15 min", failed locks; last 50 events in memory |
+| Change password | `diskutil image chpass`, checked afterwards |
+| Automation | `vaultbar://` URL scheme, the `vaultbar` command line and optional Raycast Script Commands |
 | Always running | Login item with crash restart; one copy at a time |
 
 Requires **macOS 14 Sonoma or newer**. No network access.
