@@ -42,7 +42,7 @@ Locking cleanly unmounts the vault. If it is busy (a file is open), VaultBar ask
 
 ## Read-only unlock
 
-Turn on **Read-only** for a vault in Settings to unlock it read-only by default, or choose it once: ⌥ in the menu, `vaultbar://unlock/<name>?readonly=1`, or `vaultbar unlock <name> --readonly`. Nothing can be written to a read-only mount, and forcing it to lock can't lose anything. To switch modes, lock and unlock again.
+Turn on **Read-only** for a vault in Settings to unlock it read-only by default, or choose it once: ⌥ in the menu, `vaultbar://unlock/<name>?readonly=1`, or `vaultbar unlock <name> --readonly`. Whichever way it starts, the password prompt shows the mode at the top ("Work — Read-Only" with a blue icon, "Work — Read & Write" with an amber one) and a **Read & Write | Read-Only** switch: flip it with the mouse or **⌘R** before pressing Enter, without leaving the password field. A wrong-password retry keeps the mode you chose. Nothing can be written to a read-only mount, and forcing it to lock can't lose anything. To switch modes, lock and unlock again.
 
 ## Private mount, hidden from Finder
 
@@ -68,7 +68,7 @@ This changes the password that opens the image; it doesn't re-encrypt the data. 
 
 ## The unlock prompt
 
-Under the password field the prompt shows **Caps Lock is on** and the current **keyboard layout**, the usual reasons a correct password is rejected. VoiceOver announces the prompt when it appears.
+At the top the prompt shows the vault and the mount mode, with the **Read & Write | Read-Only** switch (⌘R). Under the password field it shows **Caps Lock is on** and the current **keyboard layout**, the usual reasons a correct password is rejected. VoiceOver announces the prompt with its mode when it appears, and the new mode when you switch it.
 
 ## New Vault…
 

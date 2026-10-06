@@ -9,9 +9,16 @@
 
 ## After an upgrade VaultBar doesn't start at login
 
-Quit VaultBar if it is running (menu → **Quit VaultBar**) and open it once from `/Applications`. That re-registers its login item for the new app bundle; it then hands over to the login copy macOS supervises.
+Quit VaultBar if it is running (menu → **Quit VaultBar**) and open it once from `/Applications`. That installs its login item for the app at that path; it then hands over to the copy macOS supervises.
 
-Background: up to 0.1.2 an upgrade could leave the login item pointing at the old, removed bundle (`launchctl print gui/$(id -u)/com.padina.vaultbar.agent` shows `last exit code = 78: EX_CONFIG`). From 0.1.3 the running app notices an upgrade within about 30 s and, once nothing is in progress, restarts into the new version, which re-registers the login item itself.
+Background: versions 0.1.1–0.2.0 registered the login item with `SMAppService`, which pins the exact app binary. After an upgrade macOS couldn't start the new one (`launchctl print gui/$(id -u)/com.padina.vaultbar.agent` shows `last exit code = 78: EX_CONFIG` and `needs LWCR update`). From 0.2.1 the login item is a LaunchAgent that runs the app by path (`~/Library/LaunchAgents/com.padina.vaultbar.login.plist`), so upgrades just work; 0.2.1 removes the old registration the first time it runs.
+
+Check the login item:
+
+```bash
+launchctl print gui/$(id -u)/com.padina.vaultbar.login | grep -E "state|pid"
+log show --predicate 'subsystem == "com.padina.vaultbar"' --info --last 10m
+```
 
 ## The panic hotkey does nothing
 

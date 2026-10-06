@@ -66,4 +66,4 @@ Yes. Turn on **Open in Finder after unlocking** in Settings, or use **Open in Fi
 
 ## I started VaultBar from Finder and the icon blinked. Why?
 
-When the login item is on, a copy you start yourself hands over to the copy macOS supervises (the one that restarts after a crash) when it is idle (no prompt, window or menu open, nothing locking or unlocking, auto-lock not paused); it checks 2 s after launch and then every 30 s. A link that started it is handled first. The icon disappears for about a second.
+When the login item is on, a copy you start yourself hands over to the copy macOS supervises (the one that restarts after a crash) when it is idle (no prompt, window or menu open, nothing locking or unlocking, auto-lock not paused); it checks 2 s after launch and then every 30 s. A link that started it is handled first. The old copy quits only after the new one has confirmed it is running, so VaultBar never stops; the icon just blinks while the new copy puts up its own.
