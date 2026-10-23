@@ -1,6 +1,6 @@
 # Building from source
 
-A Swift Package (Swift 6, macOS 14+). Requires Xcode or the Xcode command line tools.
+A Swift Package (Swift 6, macOS 14+; the package script builds a universal arm64 + x86_64 app). Requires Xcode or the Xcode command line tools.
 
 ```bash
 git clone https://github.com/roypadina/VaultBar.git

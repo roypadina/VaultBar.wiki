@@ -40,7 +40,7 @@ VaultBar isn't notarized, so macOS quarantines the download. Clear the flag once
 xattr -dr com.apple.quarantine /Applications/VaultBar.app
 ```
 
-or right-click → **Open**, then **Open Anyway** in System Settings → Privacy & Security. See [Installation](Installation#first-launch-not-notarized).
+or click **Open Anyway** in System Settings → Privacy & Security. See [Installation](Installation#first-launch-not-notarized).
 
 ## Wrong password
 

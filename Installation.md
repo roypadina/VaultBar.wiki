@@ -1,6 +1,6 @@
 # Installation
 
-Requires **macOS 14 Sonoma or newer**.
+**Requirements:** macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary).
 
 ## Homebrew (recommended)
 
@@ -16,7 +16,7 @@ Download `VaultBar.zip` from the [latest release](https://github.com/roypadina/V
 
 VaultBar is ad hoc signed (no paid Apple Developer ID) and not notarized, so macOS may block the first launch. Either:
 
-- right-click `VaultBar.app` in `/Applications` → **Open**, then **Open Anyway** in System Settings → Privacy & Security, or
+- open System Settings → Privacy & Security and click **Open Anyway** (right-click → Open no longer works on macOS 15+), or
 - clear the quarantine flag once:
 
 ```bash
