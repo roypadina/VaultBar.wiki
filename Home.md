@@ -17,6 +17,7 @@ brew install --cask roypadina/tap/vaultbar
 - **[Troubleshooting](Troubleshooting)**: icon missing, damaged app, wrong password, busy vault, stale mounts.
 - **[FAQ](FAQ)**: lost password, synced folders, Spotlight, local AI agents.
 - **[Building from source](Building-from-source)**: SwiftPM, tests, `package_app.sh`.
+- **[Feature requests and contributing](Feature-requests-and-contributing)**: how to ask, supporters first, PR rules.
 
 ## Quick start
 
