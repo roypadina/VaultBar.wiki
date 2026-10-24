@@ -14,7 +14,7 @@ Download `VaultBar.zip` from the [latest release](https://github.com/roypadina/V
 
 ## First launch (not notarized)
 
-VaultBar is ad hoc signed (no paid Apple Developer ID) and not notarized, so macOS may block the first launch. Either:
+VaultBar releases are self-signed with a stable identity, so permissions survive updates (not notarized, so first launch still needs Open Anyway) (no paid Apple Developer ID), so macOS may block the first launch. Either:
 
 - open System Settings → Privacy & Security and click **Open Anyway** (right-click → Open no longer works on macOS 15+), or
 - clear the quarantine flag once:

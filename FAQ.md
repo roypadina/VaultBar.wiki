@@ -18,7 +18,7 @@ No. It makes no network connections.
 
 ## Why isn't it notarized?
 
-Notarization needs a paid Apple Developer account. The app is open source and ad hoc signed; see [Installation → First launch](Installation#first-launch-not-notarized).
+Notarization needs a paid Apple Developer account. The app is open source and releases are self-signed with a stable identity, so permissions survive updates (not notarized, so first launch still needs Open Anyway); see [Installation → First launch](Installation#first-launch-not-notarized).
 
 ## Can I keep a vault in a synced folder?
 

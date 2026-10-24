@@ -45,7 +45,7 @@ VaultBar makes no network connections.
 
 - **No password recovery.** Lose the password and the data is gone.
 - **Change password re-wraps, it doesn't re-encrypt.** **Change Password…** uses `diskutil image --stdinpassphrase chpass` (both passwords on stdin) and then checks that the new password opens the image. The data key stays the same, so copies of the image made before the change (Time Machine, snapshots, other backups) still open with the old password. For a full re-key, create a new vault and copy the files across.
-- **Not notarized**, ad hoc signed. The source is open; you can [build it yourself](Building-from-source).
+- **Not notarized**; releases are self-signed with a stable identity, so permissions survive updates (not notarized, so first launch still needs Open Anyway). The source is open; you can [build it yourself](Building-from-source).
 - A vault is only as safe as its password: VaultBar warns below 12 characters.
 
 ## Reporting a vulnerability
