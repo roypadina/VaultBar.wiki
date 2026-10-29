@@ -21,7 +21,7 @@ brew install --cask roypadina/tap/vaultbar
 
 ## Quick start
 
-1. Install with the command above and open **VaultBar** from `/Applications`. A menu bar icon appears (no Dock icon).
+1. Install with the command above and open **VaultBar** from `/Applications`. A menu bar icon appears (no Dock icon) and a Welcome window explains the basics; reopen it from Settings → Welcome Guide….
 2. Click the icon, then **New Vault…** (or **Add Existing Vault…**).
 3. **Save the password in your password manager first.** There is no recovery key.
 4. Left-click the icon to unlock or lock your default vault. Right-click for the full menu.

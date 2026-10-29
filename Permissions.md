@@ -6,7 +6,7 @@ VaultBar asks for very little.
 
 - **First launch warning** (not notarized): see [Installation → First launch](Installation#first-launch-not-notarized).
 - **Login Items notification**: when **Launch at login** is on, macOS lists VaultBar under System Settings → General → Login Items (Login Items & Extensions on macOS 15+) and may notify you once that a background item was added. Leave it on for auto-lock to work.
-- **Notifications**: VaultBar asks once to send notifications (locks, a warning before a forced lock, failed locks). Deny it and everything else works the same.
+- **Notifications**: VaultBar asks once, after your first unlock, to send notifications (locks, a warning before a forced lock, failed locks). Deny it and everything else works the same.
 - **File access prompts**: if a vault image or the Raycast scripts folder is in a protected location (Desktop, Documents, Downloads, external or network volumes), macOS may ask to let VaultBar access that folder. Allow it, or move the vault to a folder such as `~/Vaults`.
 
 ## What it does not need

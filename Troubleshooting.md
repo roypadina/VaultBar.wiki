@@ -5,7 +5,7 @@
 - **A menu bar manager hides it.** Bartender, Ice, Hidden Bar, [SmartHiddenBar](https://github.com/roypadina/SmartHiddenBar) and similar apps hide new items by default. Show hidden items and **⌘-drag** the VaultBar icon to the visible part of the bar. Run VaultBar from `/Applications` so macOS and menu bar managers see one stable app (an ad hoc build in another folder counts as a different app).
 - **The notch.** On MacBooks with a notch, items that don't fit are hidden behind it. Quit a few menu bar apps or use a menu bar manager.
 - **macOS menu bar settings.** On recent macOS versions check System Settings → Menu Bar and make sure VaultBar is allowed.
-- **It isn't running.** `pgrep -fl VaultBar`. Open it again from `/Applications`.
+- **It isn't running.** `pgrep -fl VaultBar`. Open it again from `/Applications` (or Raycast): that also opens Settings, so a hidden icon is no dead end.
 
 ## After an upgrade VaultBar doesn't start at login
 
@@ -22,11 +22,11 @@ log show --predicate 'subsystem == "com.padina.vaultbar"' --info --last 10m
 
 ## The panic hotkey does nothing
 
-Another app may own the same shortcut; VaultBar records "Panic hotkey … is taken by another app" in **History…**. Pick another preset in Settings → Panic lock.
+Another app may own the same shortcut; VaultBar records "Panic hotkey … is taken by another app" in **History**. Pick another preset in Settings → Panic lock.
 
 ## No notifications
 
-Allow them in System Settings → Notifications → VaultBar. VaultBar works the same without them.
+VaultBar asks for permission after your first unlock. Allow them in System Settings → Notifications → VaultBar. VaultBar works the same without them.
 
 ## "… isn't empty. VaultBar only mounts on an empty folder."
 

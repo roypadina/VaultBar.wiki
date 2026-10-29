@@ -36,7 +36,7 @@ VaultBar shows this command with a Copy button after creating a vault.
 
 ## Can I use it with a local AI agent or a long job?
 
-Yes. Idle only counts keyboard and mouse, so an unattended job working inside a vault would be locked after the idle time. Use **Pause auto-lock for 1 hour** from the menu. Sleep still locks, and the icon shows a warning badge until the pause ends, you press Resume, or VaultBar quits.
+Yes. Idle only counts keyboard and mouse, so an unattended job working inside a vault would be locked after the idle time. Use **Pause Auto-Lock for 1 Hour** from the menu. Sleep still locks, and the icon shows a warning badge until the pause ends, you press Resume, or VaultBar quits.
 
 Give the job a **private mount** (a path that never changes, e.g. `~/Vaults/mnt/Work`, instead of `/Volumes/Work 1`) and, if it only reads, unlock **read-only**. `vaultbar path Work` prints the path for scripts. The job can't unlock the vault itself: the [command line](Command-line) never takes a password. Also see [Where plaintext can leak](Where-plaintext-can-leak) for what AI apps keep.
 

@@ -14,7 +14,7 @@ Download `VaultBar.zip` from the [latest release](https://github.com/roypadina/V
 
 ## First launch (not notarized)
 
-VaultBar releases are self-signed with a stable identity, so permissions survive updates (not notarized, so first launch still needs Open Anyway) (no paid Apple Developer ID), so macOS may block the first launch. Either:
+VaultBar releases are self-signed with a stable identity (no paid Apple Developer ID), so permissions survive updates but they are not notarized, and macOS may block the first launch. Either:
 
 - open System Settings → Privacy & Security and click **Open Anyway** (right-click → Open no longer works on macOS 15+), or
 - clear the quarantine flag once:
@@ -27,7 +27,7 @@ Run it from `/Applications`.
 
 ## Launch at login
 
-Settings… → **Launch at login**. The login item is a LaunchAgent, `~/Library/LaunchAgents/com.padina.vaultbar.login.plist`, which runs `/Applications/VaultBar.app` by path; it shows up in System Settings → General → Login Items (Login Items & Extensions on macOS 15+).
+Settings… → **Launch at login** (the Welcome window on first launch has the same switch). The login item is a LaunchAgent, `~/Library/LaunchAgents/com.padina.vaultbar.login.plist`, which runs `/Applications/VaultBar.app` by path; it shows up in System Settings → General → Login Items (Login Items & Extensions on macOS 15+).
 
 - macOS starts VaultBar at login and **restarts it if it crashes**.
 - It is **not** restarted after you choose Quit.

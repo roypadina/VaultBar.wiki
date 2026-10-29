@@ -1,6 +1,8 @@
 # Usage
 
-VaultBar lives in the menu bar and has no Dock icon.
+VaultBar lives in the menu bar and has no Dock icon, except while one of its windows is open: then it also shows a Dock icon, a Cmd-Tab entry and a real menu bar (About, Settings…, Hide, Quit, Edit, Window).
+
+On first launch (once, also after an update) a **Welcome** window explains where the icon lives, that your password is never stored, and has the **Launch at login** switch. Reopen it from **Settings → Welcome Guide…**.
 
 ## The menu bar icon
 
@@ -13,14 +15,15 @@ VaultBar lives in the menu bar and has no Dock icon.
 - **Left-click**: lock or unlock the default vault.
 - **⌥-click**: lock every vault (asks before forcing a busy one).
 - **Right-click** (or Control-click): the menu.
+- **Hover**: the tooltip shows the state and what a click does.
+- **Icon hidden by a full menu bar?** Open VaultBar again from Applications or Raycast: it opens Settings.
 
 ## Menu
 
 - One entry per vault, showing its state (Locked / Unlocked / Unlocked (read-only)) with **Unlock…** or **Lock**, and **Open in Finder**
   (when locked: **Unlock & Open…**). Hold **⌥** to swap **Unlock…** for **Unlock Read-Only…** (or **Unlock Read-Write…** for a vault that unlocks read-only by default).
-- **Lock All**
-- **Pause auto-lock for 1 hour** (becomes "Auto-lock paused until … — Resume" while active)
-- **Last: …** (the latest event) and **History…**
+- **Lock All** (disabled while nothing is unlocked) and **Pause Auto-Lock for 1 Hour** (becomes "Resume Auto-Lock (Paused Until …)" while active). Both are hidden until you have a vault.
+- **Last: …** (the latest event) and **History**
 - **New Vault…**, **Add Existing Vault…**
 - **Settings…**
 - **About VaultBar**, **Support on Ko-fi**
@@ -56,9 +59,9 @@ A global hotkey locks every vault at once: **⌃⌥⌘L** by default, or ⌃⌥�
 
 ## Notifications and history
 
-VaultBar notifies you when idle or screen-lock auto-lock locks a vault (sleep locks are silent), a minute before it force-locks one that is still in use after you've gone idle (with a **Keep unlocked 15 min** button that pauses auto-lock), and when a lock fails (sleep included). The wording never names a vault, since notifications can show on the lock screen. If you deny notifications, nothing else changes.
+VaultBar notifies you when idle or screen-lock auto-lock locks a vault (sleep locks are silent), a minute before it force-locks one that is still in use after you've gone idle (with a **Keep unlocked 15 min** button that pauses auto-lock), and when a lock fails (sleep included). The wording never names a vault, since notifications can show on the lock screen. macOS asks for the notification permission after your first unlock, not at launch. If you deny notifications, nothing else changes.
 
-The menu shows the latest event; **History…** lists the last 50 (unlocks, locks and their reason, forced locks, failures, pauses). History is kept in memory only and cleared when VaultBar quits.
+The menu shows the latest event; **History** lists the last 50 (unlocks, locks and their reason, forced locks, failures, pauses). History is kept in memory only and cleared when VaultBar quits.
 
 ## Change password
 
@@ -101,7 +104,7 @@ The screen-lock and idle locks re-check before forcing, so coming back cancels t
 
 ## Pause auto-lock for 1 hour
 
-For long unattended jobs that work inside a vault. Idle and screen-lock auto-lock are skipped; **sleep still locks**. The icon gets a warning badge. The pause ends after an hour, on **Resume**, or when VaultBar quits (it is never saved).
+Menu: **Pause Auto-Lock for 1 Hour**. For long unattended jobs that work inside a vault. Idle and screen-lock auto-lock are skipped; **sleep still locks**. The icon gets a warning badge. The pause ends after an hour, on **Resume Auto-Lock**, or when VaultBar quits (it is never saved).
 
 ## Config
 
