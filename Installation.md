@@ -47,6 +47,10 @@ Auto-lock needs VaultBar running, which is why this is on by default.
 
 ## Upgrade
 
+**In the app (0.4.0 and later):** VaultBar asks once, on its second launch, whether to check for updates automatically. Check by hand with **Check for Updates…** (menu bar menu, About, Settings). Installing an update quits VaultBar without the "Quit VaultBar?" prompt and starts the new version; unlocked vaults stay unlocked, and auto-lock is off for the few seconds in between.
+
+**With Homebrew:**
+
 ```bash
 brew upgrade --cask vaultbar
 ```

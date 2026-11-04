@@ -39,7 +39,7 @@ Notifications never name a vault, because they can show on the lock screen. The 
 
 ## Network
 
-VaultBar makes no network connections.
+VaultBar makes no network connections except the update check (Sparkle). On its second launch it asks once whether to check automatically; with a yes it downloads the release feed from GitHub once a day and sends nothing about you. Updates are signed (EdDSA) and verified before install. Without a yes (or via **Check for Updates…**) nothing is contacted until you ask.
 
 ## Limits
 

@@ -14,7 +14,7 @@ No. See [Security model](Security-model).
 
 ## Does it collect data or need the network?
 
-No. It makes no network connections.
+No. The only network use is the update check, and only if you allow it when asked: it downloads the release feed from GitHub and sends nothing about you.
 
 ## Why isn't it notarized?
 
