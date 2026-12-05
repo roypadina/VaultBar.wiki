@@ -15,7 +15,6 @@ On first launch (once, also after an update) a **Welcome** window explains where
 - **Left-click**: lock or unlock the default vault.
 - **⌥-click**: lock every vault (asks before forcing a busy one).
 - **Right-click** (or Control-click): the menu.
-- **Hover**: the tooltip shows the state and what a click does.
 - **Icon hidden by a full menu bar?** Open VaultBar again from Applications or Raycast: it opens Settings.
 
 ## Menu
