@@ -8,7 +8,7 @@ On first launch (once, also after an update) a **Welcome** window explains where
 
 **VaultBar Guide** in the menu bar menu (also in About and Settings) opens a short paged tour: the menu bar icon, new and existing vaults, the unlock window, auto-lock, the panic hotkey, each vault's options, and links, scripts and the command line. It opens by itself once on a fresh install, after the Welcome window. **Skip** closes it on any page.
 
-After an update with new features, a short **What's New** window shows them once. A launch by the login item (at login, or a restart after a crash) and the copy that takes over after an upgrade open nothing: the menu marks **What's New in VaultBar** as New until you open it. Turn it off in **Settings › Guide › Show What's New after updates**. Hold ⌥ on **VaultBar Guide** for **Show All What's New Pages**.
+After an update with new features, a short **What's New** window shows them once. A launch by the login item (at login, or a restart after a crash) and the copy that takes over after an upgrade open nothing: the menu marks **What's New in VaultBar** as New until you open it. Hold ⌥ on **VaultBar Guide** for **Show All What's New Pages**.
 
 ## The menu bar icon
 
