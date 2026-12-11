@@ -11,7 +11,7 @@ VaultBar asks for very little.
 
 ## What it does not need
 
-No Accessibility, no Screen Recording, no Input Monitoring (the panic hotkey uses the system hotkey API, which needs no permission), no Full Disk Access, no Keychain access, no network (apart from the optional update check).
+No Accessibility, no Screen Recording, no Input Monitoring (the panic hotkey uses the system hotkey API, which needs no permission), no Full Disk Access, no Keychain access, no network access beyond the optional update check, the daily anonymous usage report (can be turned off) and reports you send yourself.
 
 ## What it can touch
 

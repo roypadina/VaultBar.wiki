@@ -2,6 +2,10 @@
 
 VaultBar is built by one person, in the evenings, and shaped by what people ask for. Here is how to ask, and how to help.
 
+## From the app
+
+The quickest way: **Report a Bug…** or **Request a Feature…** in the VaultBar menu. No GitHub account needed; what you write becomes a public GitHub issue, so leave out anything private (vault names, paths). The app and Mac details are ticked by default and shown under the checkbox. Details of what is sent: the [README's Privacy section](https://github.com/roypadina/VaultBar#privacy).
+
 ## Request a feature
 
 1. Search the [open requests](https://github.com/roypadina/VaultBar/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement) first. If your idea is there, add a 👍 and a comment with your use case.

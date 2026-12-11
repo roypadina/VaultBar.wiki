@@ -14,7 +14,7 @@ No. See [Security model](Security-model).
 
 ## Does it collect data or need the network?
 
-No. The only network use is the update check, and only if you allow it when asked: it downloads the release feed from GitHub and sends nothing about you.
+Only a little, and never anything about your vaults. VaultBar sends one anonymous usage report a day (app and macOS version, which settings are on, counts such as unlocks and locks, a random ID not tied to you or your Mac); turn it off in **Settings → Usage Data**. It also sends a bug report or feature request when you send one from the app, and checks for updates if you allow it when asked (that downloads the release feed from GitHub and sends nothing about you). Vault names, paths and passwords are never sent. Full list: the [README's Privacy section](https://github.com/roypadina/VaultBar#privacy).
 
 ## Why isn't it notarized?
 

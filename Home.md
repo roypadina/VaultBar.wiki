@@ -44,7 +44,7 @@ brew install --cask roypadina/tap/vaultbar
 | Automation | `vaultbar://` URL scheme, the `vaultbar` command line and optional Raycast Script Commands |
 | Always running | Login item with crash restart; one copy at a time |
 
-**Requirements:** macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary). No network access except the optional update check.
+**Requirements:** macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary). No network access except the optional update check, one anonymous daily usage report you can turn off, and reports you send yourself (see [Security model → Network](Security-model#network)).
 
 ## Support
 
