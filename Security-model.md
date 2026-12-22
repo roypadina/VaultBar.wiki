@@ -42,7 +42,7 @@ Notifications never name a vault, because they can show on the lock screen. The 
 VaultBar's network use, all of it without a vault name, path or password:
 
 - **Update check (Sparkle).** On its second launch VaultBar asks once whether to check automatically; with a yes it downloads the release feed from GitHub once a day and sends nothing about you. Updates are signed (EdDSA) and verified before install. Without a yes (or via **Check for Updates…**) nothing is contacted until you ask.
-- **Anonymous usage data** (release builds, on by default, **Settings → Usage Data** turns it off): one report a day with the app and macOS version, which settings are on, counts such as unlocks and locks, and a random ID not tied to you or your Mac. It goes through a small relay on Cloudflare that stores it and forwards it to TelemetryDeck; neither stores your IP address. Every field is listed in the [README's Privacy section](https://github.com/roypadina/VaultBar#privacy).
+- **Anonymous usage data** (release builds, on by default, **Settings → Usage Data** turns it off): one report a day with the app and macOS version, how VaultBar was installed, its update settings, which settings are on, which of my other apps are on the same Mac (names from a fixed list), counts such as launches, unlocks and locks, and a random ID not tied to you or your Mac. It goes through a small relay on Cloudflare that stores it and forwards it to TelemetryDeck; neither stores your IP address. Every field is listed in the [README's Privacy section](https://github.com/roypadina/VaultBar#privacy).
 - **Bug reports and feature requests** you send from the menu: what you type, plus the app and Mac details you leave ticked, become a public GitHub issue through the same relay.
 
 ## Limits
